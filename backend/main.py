@@ -2,11 +2,24 @@ from fastapi import FastAPI
 from datetime import datetime, timezone
 from pydantic import BaseModel
 from chat import chat
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI(
     title="Basic FastAPI Server",
     version="1.0.0",
+)
+
+origins = [
+    "http://localhost:3000",  # NestJS frontend
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -40,4 +53,9 @@ def create_message(request: ChatRequest):
     return {
         "response": bot_response
     }
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="localhost", port=8000)
     
